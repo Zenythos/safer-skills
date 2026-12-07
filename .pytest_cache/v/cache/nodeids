@@ -1,7 +1,0 @@
-[
-  "tests/test_scanner.py::ScannerTest::test_quick_scan_skips_medium",
-  "tests/test_scanner.py::ScannerTest::test_scan_verdicts",
-  "tests/test_scanner.py::ScannerTest::test_tamper_all_detected",
-  "tests/test_scanner.py::ScannerTest::test_tamper_recovery_from_backup",
-  "tests/test_scanner.py::ScannerTest::test_verify_lifecycle"
-]
