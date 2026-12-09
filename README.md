@@ -39,6 +39,37 @@ safer-skills status
 npx safer-skills scan --roots ./skills
 ```
 
+## 作为「准入闸门」安装到其他平台
+
+v1.1.0 起，本技能不再只在"你主动要求安全检查"时才生效。它的触发描述覆盖了**安装 / 添加 / 启用 / 更新 / 升级 / 下载 / 导入第三方技能**这一类意图 —— 在支持按意图召回技能的宿主上，你说"装个技能"时它就会被带起来，先审查再放行。
+
+把整个目录放进宿主的技能目录即可，只依赖 Python 3 标准库：
+
+| 宿主 | 放置位置 |
+| --- | --- |
+| Claude Code | `~/.claude/skills/safer-skills/` |
+| OpenClaw / Claw 系 | `~/.openclaw/skills/safer-skills/` |
+| 项目级 | `<项目>/.claude/skills/` 或 `<项目>/skills/` |
+| 其他 | 任意目录，用 `SAFER_SKILLS_ROOTS` 指过去 |
+
+跨宿主发现技能目录（不写死路径，只读元信息、不读技能正文）：
+
+```bash
+python3 scripts/discover_roots.py              # JSON：roots + skills（含可直接用作 --name 的目录名）
+python3 scripts/discover_roots.py --roots-only # 空格分隔，可直接喂给 scan
+python3 scripts/discover_roots.py --extra ./incoming
+```
+
+可选环境变量：`SAFER_SKILLS_STATE`（状态目录，默认 `~/.safer-skills`）、`SAFER_SKILLS_ROOTS`（技能根目录，`os.pathsep` 分隔）、`SAFER_SKILLS_PYTHON`（Python 解释器）。
+
+**两个容易踩的点**
+
+- `--name` 匹配的是**技能目录名**，不是 `SKILL.md` frontmatter 里的 `name`。两者不一致时以目录名为准。
+- 直接调 Python 时，全局参数 `--state` 必须放在子命令**前面**：`safer_scan.py --state X scan ...`。`npx safer-skills` / `node bin/safer-skills.js` 入口会自动前置，两种写法都行。
+
+**它做不到什么**：召回不等于强制。宿主没有开放加载钩子时，本技能无法在底层拦截技能加载；某次会话没召回它、或有人绕过流程直接装，它拦不住。它是**检测 + 拒绝建议**，不是运行时阻断。
+
+
 ## 命令
 
 | 命令 | 作用 |
