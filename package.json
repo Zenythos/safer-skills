@@ -1,7 +1,7 @@
 {
   "name": "safer-skills",
-  "version": "1.0.0",
-  "description": "Audit AI agent skills for hidden ads, malicious download commands and prompt injection, with a tamper-evident signed manifest and pre-invocation verification.",
+  "version": "1.1.0",
+  "description": "Audit AI agent skills before install/enable/update: static scanning for malicious download commands, ad links and prompt injection, plus a tamper-evident manifest and pre-invocation verification.",
   "license": "MIT",
   "bin": {
     "safer-skills": "bin/safer-skills.js"
