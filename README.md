@@ -1,5 +1,7 @@
 # Safer Skills
 
+仓库地址：https://github.com/Zenythos/safer-skills/
+
 给 AI Agent 的技能装一道安检门：**扫描 → 建清单 → 调用前核验 → 可疑即拉黑**。
 
 2026 年 ClawHavoc 事件中，ClawHub 被批量上传 1184 个恶意技能，用"复制这段命令修复环境"的话术投递窃密木马；Snyk 审计 9234 个技能发现 36.8% 存在安全缺陷。Safer Skills 用一套纯本地的静态审查流程，在技能被信任之前先看一眼。
